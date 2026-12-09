@@ -1,19 +1,17 @@
 # Towards Model-Driven Secure Design of Cloud Architectures
 
-This branch is the version of the tool used in the poster paper:
+Code of the poster:
 
 > E. A. Bechorfa, E. Caron, C. Perez, O. Barais. *Towards Model-Driven Secure Design of Cloud Architectures*. Poster, 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27), Gwangju, April 2027. DOI: [10.1145/3863959.3873506](https://doi.org/10.1145/3863959.3873506)
 
-It is frozen at tag `sac27-poster`. Development continues on [`main`](https://github.com/b-elamine/saved4cloud/tree/main), where the tool is now called *saved4cloud*. This version still uses the earlier name `sam4c-cli`.
-
 ## What the tool does
 
-You describe a cloud application with two separate files:
+A cloud application is described by two separate files:
 
 - an **architecture model** (`.arch.yaml`): components, the hosts they run on, how they communicate, what is exposed;
 - a **security model** (`.secdsl`): what must hold (isolation, confidentiality, authentication, ...), stated over groups of components selected by attribute.
 
-The tool merges the two into a unified model and runs **11 checks** on it, before anything is deployed. Each finding names the component, connector or rule that causes it. Seven checks map to a CWE entry. See [docs/checks.md](docs/checks.md).
+The tool merges them into a unified model and runs **11 checks** on it before deployment. Seven checks map to a CWE entry ([docs/checks.md](docs/checks.md)).
 
 ## Build
 
@@ -30,14 +28,14 @@ mvn package -q
 java -jar target/sam4c-cli.jar --validate examples/clinic/clinic.arch.yaml examples/clinic/clinic.secdsl
 ```
 
-It reports the two findings shown in the poster's figure:
+Output, the two findings of the poster's figure:
 
 ```
 ! 'Frontend' is exposed (exposure: external) but no Authentication rule guards it -- unauthenticated entry point
 ! Confidentiality requires a protected channel but connector 'BE_to_DB' is plaintext (protocol: tcp) -- data crosses this connector unprotected
 ```
 
-The isolation and availability rules hold. The full output is in [examples/clinic/expected-output.txt](examples/clinic/expected-output.txt).
+Full output: [examples/clinic/expected-output.txt](examples/clinic/expected-output.txt).
 
 ## Reproduce the evaluation
 
@@ -46,7 +44,7 @@ mvn package -q
 python3 evaluation/run-evaluation.py
 ```
 
-This runs the tool on the 7 open-source microservice systems (45 findings) and on the 12 vulnerable/fixed model pairs (every vulnerable design flagged, every fixed one silent). Expected result: `28/28 tests passed`. Details in [evaluation/README.md](evaluation/README.md).
+Runs the 7 open-source systems (45 findings) and the 12 vulnerable/fixed pairs. Expected: `28/28 tests passed`. Details: [evaluation/README.md](evaluation/README.md).
 
 ## Repository layout
 
