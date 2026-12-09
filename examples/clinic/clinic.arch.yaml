@@ -1,0 +1,49 @@
+name: clinic
+components:
+  - name: FrontendVM
+    type: VM
+  - name: BackendVM
+    type: VM
+  - name: DatabaseVM
+    type: VM
+  - name: Frontend
+    type: App
+    attributes: { Domain: frontend }
+    exposure: external
+    deployedOn: FrontendVM
+    ports:
+      - { name: web, number: 443, protocol: https }
+  - name: api-pod
+    type: Colocation
+    scale: { replicas: 3 }
+    spread: zone
+    members:
+      - name: SpringAPI
+        type: App
+        attributes: { Domain: backend }
+        exposure: internal
+        deployedOn: BackendVM
+        ports:
+          - { name: http, number: 8080, protocol: http }
+  - name: PatientDB
+    type: Data
+    attributes: { Domain: database, DataClass: clinical }
+    persistent: true
+    storage: 20Gi
+    deployedOn: DatabaseVM
+    ports:
+      - { name: sql, number: 5432, protocol: tcp }
+connectors:
+  - name: Internet
+    external: true
+    protocol: https
+  - name: FE_to_BE
+    protocol: http
+  - name: BE_to_DB
+    protocol: tcp
+links:
+  - { port: Frontend.web, connector: Internet, direction: in }
+  - { port: Frontend.web, connector: FE_to_BE, direction: out }
+  - { port: SpringAPI.http, connector: FE_to_BE, direction: in }
+  - { port: SpringAPI.http, connector: BE_to_DB, direction: out }
+  - { port: PatientDB.sql, connector: BE_to_DB, direction: in }

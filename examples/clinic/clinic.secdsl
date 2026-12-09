@@ -1,0 +1,9 @@
+#attribute Domain = (frontend, backend, database);
+#attribute DataClass = (clinical);
+#context feCtx = (Domain=frontend);
+#context beCtx = (Domain=backend);
+#context dbCtx = (Domain=database);
+#context clinicalCtx = (DataClass=clinical);
+#property Isolation(dbCtx, feCtx);
+#property Confidentiality(clinicalCtx, beCtx);
+#property Availability(beCtx, high);

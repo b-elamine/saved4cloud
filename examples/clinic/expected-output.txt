@@ -1,0 +1,32 @@
+Loading architecture: clinic.arch.yaml
+Parsing security rules: clinic.secdsl
+Running pipeline (conformance + merge + semantic checks)...
+  Conformance OK
+
+-- Architecture --
+  Name       : clinic
+  Components : 6
+  Connectors : 3
+  Links      : 5
+
+-- Security --
+  Attributes : 2
+  Contexts   : 4
+  Rules      : 3
+
+-- Coverage (context -> matched components) --
+  feCtx                     -> [Frontend]
+  beCtx                     -> [SpringAPI]
+  dbCtx                     -> [PatientDB]
+  clinicalCtx               -> [PatientDB]
+
+-- Resolved rules --
+  Isolation            sctx=[PatientDB]
+                       tctx=[Frontend]
+  Confidentiality      sctx=[PatientDB]
+                       tctx=[SpringAPI]
+  Availability         sctx=[SpringAPI]
+
+-- Semantic warnings --
+  ! 'Frontend' is exposed (exposure: external) but no Authentication rule guards it -- unauthenticated entry point
+  ! Confidentiality requires a protected channel but connector 'BE_to_DB' is plaintext (protocol: tcp) -- data crosses this connector unprotected
