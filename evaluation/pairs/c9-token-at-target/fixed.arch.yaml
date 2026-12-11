@@ -1,4 +1,4 @@
-name: c9-cwe306-token-at-target-fixed
+name: c9-token-at-target-fixed
 components:
   - name: Frontend
     type: App

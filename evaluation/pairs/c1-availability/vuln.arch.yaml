@@ -1,5 +1,5 @@
 name: c1-dos-vuln
-# CWE-400 resource exhaustion / DoS-EDoS: a single, unspread replica is a single
+# A single, unspread replica is a single
 # point of failure -- a successful DoS or a zone outage takes the service down.
 components:
   - name: API

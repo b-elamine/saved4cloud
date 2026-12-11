@@ -1,5 +1,5 @@
 name: c5-accidental-vuln
-# CWE-668: a workload declares exposure=internal but is wired to an EXTERNAL connector.
+# A workload declares exposure=internal but is wired to an EXTERNAL connector.
 components:
   - name: Svc
     type: App

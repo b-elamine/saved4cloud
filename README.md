@@ -2,7 +2,7 @@
 
 Code of the poster:
 
-> E. A. Bechorfa, E. Caron, C. Perez, O. Barais. *Towards Model-Driven Secure Design of Cloud Architectures*. Poster, 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27), Gwangju, April 2027. DOI: [10.1145/3863959.3873506](https://doi.org/10.1145/3863959.3873506)
+> E. Bechorfa, E. Caron, C. Perez, O. Barais. *Towards Model-Driven Secure Design of Cloud Architectures*. Poster, 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27), Gwangju, April 2027. DOI: [10.1145/3863959.3873506](https://doi.org/10.1145/3863959.3873506)
 
 ## What the tool does
 
@@ -11,7 +11,7 @@ A cloud application is described by two separate files:
 - an **architecture model** (`.arch.yaml`): components, the hosts they run on, how they communicate, what is exposed;
 - a **security model** (`.secdsl`): what must hold (isolation, confidentiality, authentication, ...), stated over groups of components selected by attribute.
 
-The tool merges them into a unified model and runs **11 checks** on it before deployment. Seven checks map to a CWE entry ([docs/checks.md](docs/checks.md)).
+The tool merges them into a unified model and runs **11 checks** on it before deployment. Five checks map to a CWE entry ([docs/checks.md](docs/checks.md)).
 
 ## Build
 

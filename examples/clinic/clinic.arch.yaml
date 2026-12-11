@@ -28,6 +28,7 @@ components:
   - name: PatientDB
     type: Data
     attributes: { Domain: database, DataClass: clinical }
+    exposure: internal
     persistent: true
     storage: 20Gi
     deployedOn: DatabaseVM

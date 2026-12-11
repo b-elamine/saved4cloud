@@ -1,5 +1,5 @@
 name: c2-iso-vuln
-# CWE-668 exposure to wrong sphere: a frontend and a sensitive DB are wired to the SAME
+# A frontend and a sensitive DB are wired to the SAME
 # connector, so a network path exists between two components a rule requires isolated.
 components:
   - name: Frontend

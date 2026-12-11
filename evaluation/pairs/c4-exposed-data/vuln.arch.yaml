@@ -1,5 +1,5 @@
 name: c4-exposeddata-vuln
-# CWE-200/668: a stateful data store is directly exposed to the external sphere.
+# A stateful data store is directly exposed to the external sphere.
 components:
   - name: DB
     type: Data

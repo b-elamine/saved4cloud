@@ -4,14 +4,14 @@ The checks run on the unified model, after the security rules have been resolved
 
 | # | Check | Category | Fires when | Needs a rule | CWE |
 |---|---|---|---|---|---|
-| 1 | Violated isolation | Satisfaction | a path connects the two sides of an `Isolation` rule; with a mediator (`via`), a path reaches the target without crossing it | Isolation | 923 |
+| 1 | Violated isolation | Satisfaction | a path connects the two sides of an `Isolation` rule; with a mediator (`via`), a path reaches the target without crossing it | Isolation | 653 |
 | 2 | Plaintext channel | Satisfaction | a `Confidentiality` or `Integrity` rule covers a connector whose protocol is not encrypted (`tcp`, `udp`, `http`, `grpc`) | Confidentiality / Integrity | 319 |
-| 3 | Authentication bypass | Satisfaction | a path from the source reaches the target without passing through the authenticator of an `Authentication` rule | Authentication | 306 |
+| 3 | Authentication bypass | Satisfaction | a path from the source reaches the target without passing through the authenticator of an `Authentication` rule | Authentication | 288 |
 | 4 | Insufficient replicas | Satisfaction | an `Availability` rule (`medium` or `high`) covers a component with fewer than 2 copies | Availability | none |
 | 5 | No zone spread | Satisfaction | an `Availability(..., high)` rule covers a component not spread across zones | Availability | none |
 | 6 | Unauthenticated entry point | Weakness | a deployable is `exposure: external` and no `Authentication` rule guards it | no (fires when the rule is missing) | 306 |
-| 7 | Exposed data store | Weakness | a `Data` component is external, or wired directly to an external connector | no | 668 |
-| 8 | Unintended exposure | Weakness | a deployable declared `internal` or `none` is wired to an external connector | no | 668 |
+| 7 | Exposed data store | Weakness | a `Data` component is external, or wired directly to an external connector | no | none |
+| 8 | Unintended exposure | Weakness | a deployable declared `internal` or `none` is wired to an external connector | no | none |
 | 9 | Access without authentication | Consistency | an `Authorization` rule grants access to a resource that no `Authentication` rule protects | Authorization | 306 |
 | 10 | Contradictory policy | Consistency | an `Isolation` rule forbids a path that a `Confidentiality`, `Integrity` or `Authentication` rule over the same pair presumes | two rules | none |
 | 11 | Vacuous resolution | Structural | a rule or context selects no component | any | none |

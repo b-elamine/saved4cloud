@@ -1,4 +1,4 @@
-name: c9-cwe306-token-at-target-vuln
+name: c9-token-at-target-vuln
 components:
   - name: Frontend
     type: App
